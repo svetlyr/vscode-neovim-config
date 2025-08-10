@@ -1260,6 +1260,20 @@
   "workbench.editorAssociations": {
     "*.svg": "default"
   },
-  "window.zoomLevel": 0.15,
+  "window.zoomLevel": 0.1,
+  "github.copilot.nextEditSuggestions.enabled": true,
+  "[dockercompose]": {
+    "editor.defaultFormatter": "docker.docker"
+  },
+  "search.exclude": {
+    "**/.git": true
+  },
+  "[dockerfile]": {
+    "editor.defaultFormatter": "ms-azuretools.vscode-containers"
+  },
+  "gitlens.ai.model": "vscode",
+  "gitlens.ai.vscode.model": "copilot:gpt-4.1",
+  "prettier.prettierPath": "./node_modules/prettier",
+  "prettier.requireConfig": true,
   "workbench.activityBar.location": "hidden"
 }

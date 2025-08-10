@@ -15,11 +15,15 @@ esbenp.prettier-vscode
 exodiusstudios.comment-anchors
 formulahendry.auto-close-tag
 formulahendry.auto-rename-tag
+github.copilot
+github.copilot-chat
 github.vscode-github-actions
 infracost.infracost
 johnnymorganz.stylua
+johnreemar.vscode-qwik-snippets
 miguelsolorio.fluent-icons
 mrmlnc.vscode-scss
+ms-azuretools.vscode-containers
 ms-azuretools.vscode-docker
 ms-vscode-remote.remote-containers
 ms-vscode.vscode-typescript-next
@@ -27,7 +31,6 @@ mylesmurphy.prettify-ts
 phoenisx.cssvar
 quick-lint.quick-lint-js
 socheatsok78-lab.dotenv-vscode-stripped
-steoates.autoimport
 sumneko.lua
 supermaven.supermaven
 tamasfe.even-better-toml
