@@ -19,6 +19,9 @@
   "workbench.tree.indent": 14,
   "workbench.tree.renderIndentGuides": "always",
   "workbench.trustedDomains.promptInTrustedWorkspace": true,
+    "workbench.view.showQuietly": {
+    "workbench.panel.output": true
+  },
   // * Lua
   "Lua.diagnostics.globals": ["vim"],
   "Lua.runtime.version": "LuaJIT",
@@ -1233,7 +1236,6 @@
   },
   // * Miscellaneous
   "update.mode": "manual",
-  "editor.fontSize": 14.5,
   "dotenv.enableAutocloaking": false,
   "vscode-neovim.compositeKeys": {
     "jk": {
@@ -1260,7 +1262,6 @@
   "workbench.editorAssociations": {
     "*.svg": "default"
   },
-  "window.zoomLevel": 0.1,
   "github.copilot.nextEditSuggestions.enabled": true,
   "[dockercompose]": {
     "editor.defaultFormatter": "docker.docker"
@@ -1275,5 +1276,12 @@
   "gitlens.ai.vscode.model": "copilot:gpt-4.1",
   "prettier.prettierPath": "./node_modules/prettier",
   "prettier.requireConfig": true,
-  "workbench.activityBar.location": "hidden"
+  "github.copilot.enable": {
+    "*": false,
+    "plaintext": false,
+    "markdown": false,
+    "scminput": false
+  },
+  "supermaven.otherWarning": false,
+  "npm.scriptRunner": "pnpm",
 }
