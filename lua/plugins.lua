@@ -2,38 +2,17 @@ return {
   {
     "echasnovski/mini.surround",
     version = "*",
-    config = function()
-      require("mini.surround").setup({
-        custom_surroundings = {
-          T = {
-            input = function() return { "{`", "`}" } end,
-            output = { left = "{`", right = "`}" },
-          },
-        },
-      })
-    end,
-  },
-  { "xiyaowong/fast-cursor-move.nvim", config = function() end },
-  {
-    "akinsho/horizon.nvim",
-    version = "*",
-    priority = 1000,
-    init = function()
-      vim.o.background = "dark"
-      vim.cmd.colorscheme("horizon")
-    end,
+    event = "VeryLazy",
     opts = {
-      plugins = {
-        flash = true,
-        cmp = not vim.g.vscode,
-        gitsigns = not vim.g.vscode,
-        neo_tree = not vim.g.vscode,
-        whichkey = not vim.g.vscode,
-        telescope = not vim.g.vscode,
-        indent_blankline = not vim.g.vscode,
+      custom_surroundings = {
+        T = {
+          input = function() return { "{`", "`}" } end,
+          output = { left = "{`", right = "`}" },
+        },
       },
     },
   },
+  { "xiyaowong/fast-cursor-move.nvim" },
   {
     "chrisgrieser/nvim-spider",
     keys = {

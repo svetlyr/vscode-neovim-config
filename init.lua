@@ -1,11 +1,11 @@
--- [[ Setting options ]]
+vim.loader.enable()
+
 require("options")
+require("autocmds")
 
--- [[ Basic Keymaps ]]
+vim.o.background = "dark"
+vim.cmd.colorscheme("horizon")
+
 require("keymaps")
-
--- [[ Install `lazy.nvim` plugin manager ]]
 require("lazy-bootstrap")
-
--- [[ Configure and install plugins ]]
 require("lazy-init")

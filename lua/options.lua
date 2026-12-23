@@ -1,3 +1,4 @@
+local o = vim.o
 local opt = vim.opt
 
 vim.g.mapleader = " "
@@ -11,74 +12,69 @@ vim.g.have_nerd_font = true
 
 vim.g.fast_cursor_move_acceleration = false
 
-opt.smartcase = true
-opt.ignorecase = true
+o.tabstop = 4
+o.shiftwidth = 0
 
-opt.showmode = false
+o.smartcase = true
+o.ignorecase = true
 
-opt.timeoutlen = 300
+o.showmode = false
 
-opt.signcolumn = "yes"
+o.timeoutlen = 300
 
-opt.termguicolors = true
+o.signcolumn = "yes"
 
-opt.virtualedit = "onemore"
+o.virtualedit = "onemore"
 
-opt.guicursor = "n:hor100,i:ver1"
+o.guicursor = "n:hor100,i:ver1"
 
 opt.shortmess:append("c")
 opt.iskeyword:append("-,#")
 opt.whichwrap:append("<,>,[,],h,l")
 
 -- Schedule the setting after `UiEnter` because it can increase startup-time.
-vim.schedule(function() opt.clipboard = "unnamedplus" end)
+vim.schedule(function() o.clipboard = "unnamedplus" end)
 
 if vim.g.vscode then
-  opt.list = false
-  opt.swapfile = false
-  opt.cursorline = false
+  o.list = false
+  o.swapfile = false
+  o.cursorline = false
 
-  opt.number = false
-  opt.relativenumber = false
+  o.number = false
+  o.relativenumber = false
 
-  opt.updatetime = 1000
-
-  -- NOTE: Potential fix for ghost text
-  vim.api.nvim_create_autocmd("CursorHold", {
-    pattern = "*",
-    command = "silent! mode",
-  })
+  o.updatetime = 1000
 else
-  opt.wrap = true
+  o.wrap = true
 
-  opt.number = true
-  opt.relativenumber = true
+  o.number = true
+  o.relativenumber = true
 
-  opt.mouse = "a"
+  o.mouse = "a"
 
-  opt.breakindent = true
+  o.breakindent = true
 
-  opt.undofile = true
+  o.undofile = true
 
-  opt.updatetime = 250
+  o.updatetime = 250
 
-  opt.splitright = true
-  opt.splitbelow = true
+  o.splitright = true
+  o.splitbelow = true
 
-  opt.list = true
+  o.list = true
   opt.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
 
-  opt.inccommand = "split"
+  o.inccommand = "split"
 
-  opt.cursorline = true
+  o.cursorline = true
 
-  opt.scrolloff = 10
+  o.scrolloff = 10
 
-  -- * Fix split delimiter color
-  vim.api.nvim_create_autocmd("ColorScheme", {
-    pattern = "*", -- Matches all color schemes
-    desc = "Set custom highlights for WinSeparator",
-    group = vim.api.nvim_create_augroup("ColorSchemeOverrides", { clear = true }),
-    callback = function() vim.api.nvim_set_hl(0, "WinSeparator", { fg = "#2E303E", bg = nil }) end,
-  })
+  -- The default tab line cuts every folder to one letter.
+  function _G.get_project_path()
+    local path = vim.api.nvim_buf_get_name(0):gsub("^codediff:///(.-)///[^/]+/", "%1/")
+    local root = vim.fs.root(path, ".git")
+    return root and vim.fs.relpath(root, path) or path
+  end
+  o.tabline = " %{v:lua.get_project_path()}"
 end

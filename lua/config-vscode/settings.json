@@ -1,6 +1,4 @@
 {
-  // * Workbench
-  "workbench.colorTheme": "Horizon Italic",
   "workbench.editor.editorActionsLocation": "titleBar",
   "workbench.editor.empty.hint": "hidden",
   "workbench.editor.enablePreview": false,
@@ -13,15 +11,11 @@
   "workbench.enableExperiments": false,
   "workbench.list.smoothScrolling": true,
   "workbench.preferredDarkColorTheme": "Horizon Italic",
-  "workbench.productIconTheme": "fluent-icons",
   "workbench.settings.enableNaturalLanguageSearch": false,
   "workbench.startupEditor": "none",
   "workbench.tree.indent": 14,
   "workbench.tree.renderIndentGuides": "always",
   "workbench.trustedDomains.promptInTrustedWorkspace": true,
-    "workbench.view.showQuietly": {
-    "workbench.panel.output": true
-  },
   // * Lua
   "Lua.diagnostics.globals": ["vim"],
   "Lua.runtime.version": "LuaJIT",
@@ -51,10 +45,10 @@
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "[typescript]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
+    "editor.defaultFormatter": "biomejs.biome"
   },
   "[typescriptreact]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
+    "editor.defaultFormatter": "biomejs.biome"
   },
   "[vue]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
@@ -82,9 +76,9 @@
   "conventionalCommits.showNewVersionNotes": false,
   // * VSCode Neovim
   "vscode-neovim.neovimExecutablePaths.linux": "/usr/bin/nvim",
-  "vscode-neovim.neovimExecutablePaths.darwin": "/opt/local/bin/nvim",
+  "vscode-neovim.neovimExecutablePaths.darwin": "/opt/homebrew/bin/nvim",
   "vscode-neovim.neovimExecutablePaths.win32": "C:\\Program Files\\Neovim\\bin\\nvim.exe",
-  "vscode-neovim.neovimInitVimPaths.darwin": "/Users/svetly/.config/nvim/init.lua",
+  "vscode-neovim.neovimInitVimPaths.darwin": "$HOME/.config/nvim/init.lua",
   "vscode-neovim.neovimInitVimPaths.win32": "C:\\Users\\svetly\\AppData\\Local\\nvim\\init.lua",
   // ** -- End Extension Settings
   // ** Editor
@@ -158,11 +152,13 @@
   "files.associations": {
     "*.css": "tailwindcss",
     "*.json": "jsonc",
-    ".prettierrc": "jsonc"
+    ".prettierrc": "jsonc",
+    "azure-pipelines.yml": "azure-pipelines"
   },
   "files.eol": "\n",
   "files.exclude": {
-    "**/.git": false
+    "**/.git": false,
+    "**/.next": true
   },
   // ** Git
   "git.autofetch": true,
@@ -231,6 +227,7 @@
   "typescript.format.placeOpenBraceOnNewLineForFunctions": true,
   "typescript.suggest.paths": false,
   "typescript.updateImportsOnFileMove.enabled": "always",
+  "typescript.preferences.quoteStyle": "double",
   // * Vue
   "vue.inlayHints.missingProps": true,
   "vue.complete.casing.status": false,
@@ -1258,7 +1255,6 @@
   "eslint.useESLintClass": true,
   "astro.updateImportsOnFileMove.enabled": true,
   "workbench.sideBar.location": "right",
-  "chat.commandCenter.enabled": false,
   "workbench.editorAssociations": {
     "*.svg": "default"
   },
@@ -1272,16 +1268,65 @@
   "[dockerfile]": {
     "editor.defaultFormatter": "ms-azuretools.vscode-containers"
   },
-  "gitlens.ai.model": "vscode",
-  "gitlens.ai.vscode.model": "copilot:gpt-4.1",
-  "prettier.prettierPath": "./node_modules/prettier",
+  "git.openRepositoryInParentFolders": "never",
+  "docker.extension.dockerEngineAvailabilityPrompt": false,
+  "window.zoomLevel": -0.9,
   "prettier.requireConfig": true,
-  "github.copilot.enable": {
-    "*": false,
-    "plaintext": false,
-    "markdown": false,
-    "scminput": false
+  "biome.requireConfiguration": true,
+  "workbench.colorTheme": "Horizon Italic",
+  "npm.enableRunFromFolder": true,
+  "chat.commandCenter.enabled": false,
+  "redhat.telemetry.enabled": false,
+  "[yaml]": {
+    "editor.defaultFormatter": "redhat.vscode-yaml"
   },
+  "docker.extension.enableComposeLanguageServer": false,
+  "github.copilot.chat.agent.thinkingTool": true,
   "supermaven.otherWarning": false,
-  "npm.scriptRunner": "pnpm",
+  "github.copilot.chat.languageContext.typescript.enabled": true,
+  "chat.tools.autoApprove": true,
+  "json.schemaDownload.trustedDomains": {
+    "https://schemastore.azurewebsites.net/": true,
+    "https://raw.githubusercontent.com/microsoft/vscode/": true,
+    "https://raw.githubusercontent.com/devcontainers/spec/": true,
+    "https://www.schemastore.org/": true,
+    "https://json.schemastore.org/": true,
+    "https://json-schema.org/": true,
+    "https://developer.microsoft.com/json-schemas/": true,
+    "https://biomejs.dev": true
+  },
+  "chat.tools.terminal.autoApprove": {
+    "cat": true,
+    "pnpm": true,
+    "find": true,
+  },
+  "workbench.secondarySideBar.defaultVisibility": "hidden",
+  "workbench.secondarySideBar.showLabels": false,
+  "editor.fontSize": 13,
+  "window.zoomPerWindow": false,
+  "window.confirmSaveUntitledWorkspace": false,
+  "chat.editing.confirmEditRequestRemoval": false,
+  "claudeCode.preferredLocation": "sidebar",
+  "terminal.integrated.initialHint": false,
+  "chat.viewSessions.orientation": "stacked",
+  "chat.tips.enabled": false,
+  "github.copilot.chat.languageContext.fix.typescript.enabled": true,
+  "github.copilot.chat.languageContext.inline.typescript.enabled": true,
+  "commentAnchors.workspace.excludeFiles": "**/{node_modules,.git,.idea,target,out,build,bin,obj,dist,vendor,coverage}/**/*",
+  "chat.agent.maxRequests": 100,
+  "yaml.disableSchemaDetection": [
+    "azure-pipelines.yml",
+    "azure-pipelines.yaml"
+  ],
+  "js/ts.experimental.useTsgo": false,
+  "chat.titleBar.openInAgentsWindow.enabled": false,
+  "github.copilot.enable": {
+    "typescript": true,
+    "typescriptreact": true
+  },
+  "claudeCode.hideOnboarding": true,
+  "vscodePet.theme": "none",
+  "diffEditor.renderSideBySide": false,
+  "diffEditor.hideUnchangedRegions.enabled": true,
+  "workbench.activityBar.location": "hidden",
 }

@@ -3,11 +3,8 @@ return {
   priority = 1000,
   lazy = false,
 
-  --- @type snacks.Config
-  opts = {
-    -- bigfile = { enabled = true },
-    buf_delete = { enabled = true },
-  },
+  ---@type snacks.Config
+  opts = { words = { enabled = true } },
   keys = {
     { "<leader>bd", function() Snacks.bufdelete() end, desc = "Delete Buffer" },
   },

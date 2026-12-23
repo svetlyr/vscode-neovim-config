@@ -1,9 +1,9 @@
 local keymap = vim.keymap.set
-local opts = { noremap = true, silent = true }
+local opts = { silent = true }
 
 keymap("v", "<", "<gv", opts)
 keymap("v", ">", ">gv", opts)
-keymap("v", "p", '"_dP', opts)
+keymap("v", "p", "P", opts)
 keymap("n", "<C-s>", ":write<CR>", opts)
 keymap("n", "<Esc>", "<cmd>nohlsearch<CR>")
 
@@ -11,7 +11,7 @@ keymap("n", "oo", "m`o<Esc>``", opts)
 keymap("n", "OO", "m`O<Esc>``", opts)
 
 -- TODO: fix vscode cursor postition to the start of selection
-keymap("v", "ygc", function() vim.api.nvim_feedkeys("y" .. "gv" .. "gc", "x", false) end, opts)
+keymap("v", "ygc", function() vim.api.nvim_feedkeys("ygvgc", "x", false) end, opts)
 
 if vim.g.vscode then
   local code = require("vscode")
@@ -44,11 +44,4 @@ else
   keymap("n", "<C-Down>", ":resize +2<CR>", opts)
   keymap("n", "<C-Left>", ":vertical resize -2<CR>", opts)
   keymap("n", "<C-Right>", ":vertical resize +2<CR>", opts)
-
-  -- Highlight when yanking (copying) text
-  vim.api.nvim_create_autocmd("TextYankPost", {
-    desc = "Highlight when yanking (copying) text",
-    group = vim.api.nvim_create_augroup("kickstart-highlight-yank", { clear = true }),
-    callback = function() vim.highlight.on_yank() end,
-  })
 end
