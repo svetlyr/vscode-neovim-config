@@ -4,16 +4,19 @@ local PRETTIFY_PLUGIN = "@prettify-ts/typescript-plugin"
 
 local function is_prettify_installed() return vim.uv.fs_stat(PRETTIFY_ROOT .. "/node_modules/" .. PRETTIFY_PLUGIN .. "/out/index.js") ~= nil end
 
+local function map_prettified_hover(event)
+  local client = vim.lsp.get_client_by_id(event.data.client_id)
+  if not client or client.name ~= "ts_ls" then return end
+
+  vim.keymap.set("n", "K", function() require("prettify-ts").hover() end, { buf = event.buf, desc = "LSP: Hover with prettified type" })
+end
+
 local function enable_prettified_hover()
   vim.lsp.config("ts_ls", { init_options = { plugins = { { name = PRETTIFY_PLUGIN, location = PRETTIFY_ROOT } } } })
 
   vim.api.nvim_create_autocmd("LspAttach", {
     group = vim.api.nvim_create_augroup("prettify-ts-hover", { clear = true }),
-    callback = function(args)
-      local client = vim.lsp.get_client_by_id(args.data.client_id)
-      if not client or client.name ~= "ts_ls" then return end
-      vim.keymap.set("n", "K", function() require("prettify-ts").hover() end, { buf = args.buf, desc = "LSP: Hover with prettified type" })
-    end,
+    callback = map_prettified_hover,
   })
 end
 
@@ -27,14 +30,14 @@ local function is_tsserver_installed(root)
 end
 
 local function limit_ts_ls_to_typescript_projects()
-  local find_root = vim.lsp.config.ts_ls.root_dir --[[@as fun(buf: integer, on_dir: fun(root: string))]]
-  vim.lsp.config("ts_ls", {
-    root_dir = function(buf, on_dir)
-      find_root(buf, function(root)
-        if is_tsserver_installed(root) then on_dir(root) end
-      end)
-    end,
-  })
+  local find_root = vim.lsp.config.ts_ls.root_dir --[[@as fun(buffer: integer, on_root: fun(root: string))]]
+  local function find_typescript_root(buffer, on_root)
+    find_root(buffer, function(root)
+      if is_tsserver_installed(root) then on_root(root) end
+    end)
+  end
+
+  vim.lsp.config("ts_ls", { root_dir = find_typescript_root })
 end
 
 local function toggle_inlay_hints() vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled()) end

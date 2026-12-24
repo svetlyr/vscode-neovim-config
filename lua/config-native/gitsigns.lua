@@ -5,9 +5,9 @@ end
 
 local function get_selected_lines() return { vim.fn.line("."), vim.fn.line("v") } end
 
-local function map_keys(buf)
+local function map_keys(buffer)
   local gitsigns = require("gitsigns")
-  local function map(mode, lhs, rhs, desc) vim.keymap.set(mode, lhs, rhs, { buf = buf, desc = desc }) end
+  local function map(mode, lhs, rhs, desc) vim.keymap.set(mode, lhs, rhs, { buf = buffer, desc = desc }) end
 
   map("n", "]c", function() go_to_hunk("next", "]c") end, "Jump to next git [c]hange")
   map("n", "[c", function() go_to_hunk("prev", "[c") end, "Jump to previous git [c]hange")

@@ -28,6 +28,7 @@
 ---@field blue string
 ---@field diff_change string
 ---@field diff_text string
+---@field diff_comment string
 
 ---@class horizon.Plugins
 ---@field barbar boolean

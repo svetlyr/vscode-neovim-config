@@ -1,6 +1,13 @@
 local keymap = vim.keymap.set
 local opts = { silent = true }
 
+-- Stops the wheel at the last line instead of scrolling into empty rows.
+local function get_wheel_down_keys()
+  local window = vim.fn.getmousepos().winid
+  local has_lines_below = vim.fn.line("w$", window) < vim.fn.line("$", window)
+  return has_lines_below and "<ScrollWheelDown>" or ""
+end
+
 keymap("v", "<", "<gv", opts)
 keymap("v", ">", ">gv", opts)
 keymap("v", "p", "P", opts)
@@ -27,6 +34,7 @@ if vim.g.vscode then
   keymap("n", "<leader>", function() code.action("whichkey.show", opts) end, opts)
 else
   keymap("i", "jk", "<Esc>", opts)
+  keymap({ "n", "i", "x" }, "<D-s>", "<cmd>write<CR>")
   keymap("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Open diagnostic [Q]uickfix list" })
 
   keymap("n", "<C-h>", "<C-w>h", { desc = "Move focus to the left window" })
@@ -37,8 +45,10 @@ else
   keymap("n", "<S-l>", ":bnext<CR>", opts)
   keymap("n", "<S-h>", ":bprevious<CR>", opts)
 
-  keymap("n", "<Tab>", ":tabn<CR>", opts)
-  keymap("n", "<S-Tab>", ":tabp<CR>", opts)
+  keymap("n", "<Tab>", ":bnext<CR>", opts)
+  keymap("n", "<S-Tab>", ":bprevious<CR>", opts)
+
+  keymap({ "n", "x", "i" }, "<ScrollWheelDown>", get_wheel_down_keys, { expr = true })
 
   keymap("n", "<C-Up>", ":resize -2<CR>", opts)
   keymap("n", "<C-Down>", ":resize +2<CR>", opts)

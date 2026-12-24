@@ -20,7 +20,7 @@ o.ignorecase = true
 
 o.showmode = false
 
-o.timeoutlen = 300
+o.timeoutlen = 200
 
 o.signcolumn = "yes"
 
@@ -69,12 +69,4 @@ else
   o.cursorline = true
 
   o.scrolloff = 10
-
-  -- The default tab line cuts every folder to one letter.
-  function _G.get_project_path()
-    local path = vim.api.nvim_buf_get_name(0):gsub("^codediff:///(.-)///[^/]+/", "%1/")
-    local root = vim.fs.root(path, ".git")
-    return root and vim.fs.relpath(root, path) or path
-  end
-  o.tabline = " %{v:lua.get_project_path()}"
 end

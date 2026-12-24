@@ -41,6 +41,7 @@ local function get_custom_highlights(data)
     blue = '#042E48',
     diff_change = '#273842',
     diff_text = '#314753',
+    diff_comment = '#6E7078',
     ok = p.ui.positive,
   }
 end
@@ -131,6 +132,7 @@ local function get_highlights(data, custom)
     ['DiffDelete'] = { bg = t.diff_deleted_bg },
     ['DiffChange'] = { bg = custom.diff_change },
     ['DiffText'] = { bg = custom.diff_text },
+    ['DiffComment'] = { fg = custom.diff_comment, italic = true },
     ['QuickFixLine'] = { bg = custom.blue },
     ['MatchParen'] = { fg = t.match_paren, underline = true },
     ['Cursor'] = { fg = t.cursor_fg, bg = t.cursor_bg },

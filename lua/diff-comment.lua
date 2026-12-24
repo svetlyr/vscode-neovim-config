@@ -13,9 +13,9 @@ local function build_line_range()
 end
 
 local function build_location(session)
-  local buf = vim.api.nvim_get_current_buf()
-  local is_file_list = session.explorer and buf == session.explorer.bufnr
-  local is_old_version = buf == session.original.bufnr
+  local buffer = vim.api.nvim_get_current_buf()
+  local is_file_list = session.explorer and buffer == session.explorer.bufnr
+  local is_old_version = buffer == session.original.bufnr
   local pane = is_old_version and session.original or session.modified
 
   local location = is_file_list and pane.path or pane.path .. ":" .. build_line_range()
@@ -28,25 +28,35 @@ local function leave_visual_mode()
   if vim.fn.mode():find("^[vV\22]") then vim.cmd.normal({ "\27", bang = true }) end
 end
 
-local function add_comment()
-  local location = build_location(codediff.get_session())
-  leave_visual_mode()
-
+--- Asks for a comment on `location`. Calls `on_comment(comment_type, comment)` unless the user cancels.
+local function ask_comment(location, on_comment)
   local type_index = 1
   local function build_title() return COMMENT_TYPES[type_index] .. " (Tab) " .. location end
   local function switch_type(window)
     type_index = type_index % #COMMENT_TYPES + 1
     window:set_title(build_title())
   end
+  local function confirm(comment)
+    if not comment or comment == "" then return end
+    on_comment(COMMENT_TYPES[type_index], comment)
+  end
+
+  Snacks.input({
+    prompt = build_title(),
+    win = { keys = { i_tab = { "<Tab>", switch_type, mode = { "i", "n" }, expr = false } } },
+  }, confirm)
+end
+
+local function add_comment()
+  local location = build_location(codediff.get_session())
+  leave_visual_mode()
 
   herdr_agent.with_agent(function(pane_id)
-    Snacks.input({
-      prompt = build_title(),
-      win = { keys = { i_tab = { "<Tab>", switch_type, mode = { "i", "n" }, expr = false } } },
-    }, function(comment)
-      if not comment or comment == "" then return end
-      herdr_agent.type_text(pane_id, ("[%s] %s: %s\n"):format(COMMENT_TYPES[type_index]:upper(), location, comment))
-    end)
+    local function type_comment(comment_type, comment)
+      local text = ("[%s] %s: %s\n"):format(comment_type:upper(), location, comment)
+      herdr_agent.type_text(pane_id, text)
+    end
+    ask_comment(location, type_comment)
   end)
 end
 

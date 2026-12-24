@@ -1,17 +1,24 @@
+-- The first vim.ui.select call loads Telescope, whose ui-select extension then replaces the function.
+local function load_on_first_select()
+  local original_select = vim.ui.select
+  ---@diagnostic disable-next-line: duplicate-set-field
+  vim.ui.select = function(...)
+    vim.ui.select = original_select
+    require("lazy").load({ plugins = { "telescope.nvim" } })
+    return vim.ui.select(...)
+  end
+end
+
+local function search_current_buffer()
+  local dropdown = require("telescope.themes").get_dropdown({ winblend = 10, previewer = false })
+  require("telescope.builtin").current_buffer_fuzzy_find(dropdown)
+end
+
 return {
   "nvim-telescope/telescope.nvim",
   cmd = "Telescope",
   branch = "master",
-  init = function()
-    -- The first vim.ui.select call loads Telescope, whose ui-select extension then replaces the function.
-    local select = vim.ui.select
-    ---@diagnostic disable-next-line: duplicate-set-field
-    vim.ui.select = function(...)
-      vim.ui.select = select
-      require("lazy").load({ plugins = { "telescope.nvim" } })
-      return vim.ui.select(...)
-    end
-  end,
+  init = load_on_first_select,
   keys = {
     { "<leader>sh", "<cmd>Telescope help_tags<CR>", desc = "[S]earch [H]elp" },
     { "<leader>sk", "<cmd>Telescope keymaps<CR>", desc = "[S]earch [K]eymaps" },
@@ -23,14 +30,7 @@ return {
     { "<leader>sr", "<cmd>Telescope resume<CR>", desc = "[S]earch [R]esume" },
     { "<leader>s.", "<cmd>Telescope oldfiles<CR>", desc = '[S]earch Recent Files ("." for repeat)' },
     { "<leader><leader>", "<cmd>Telescope buffers<CR>", desc = "[ ] Find existing buffers" },
-    {
-      "<leader>/",
-      function()
-        local dropdown = require("telescope.themes").get_dropdown({ winblend = 10, previewer = false })
-        require("telescope.builtin").current_buffer_fuzzy_find(dropdown)
-      end,
-      desc = "[/] Fuzzily search in current buffer",
-    },
+    { "<leader>/", search_current_buffer, desc = "[/] Fuzzily search in current buffer" },
     {
       "<leader>s/",
       function() require("telescope.builtin").live_grep({ grep_open_files = true, prompt_title = "Live Grep in Open Files" }) end,

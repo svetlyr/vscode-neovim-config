@@ -54,7 +54,7 @@ For VS Code, install the extensions from `lua/config-vscode/extensions.txt` and 
 
 | Key | Action |
 | --- | --- |
-| `<leader>gd` | Uncommitted changes |
+| `<leader>gd` | Uncommitted changes, press again to switch between diff and code |
 | `<leader>gb` | Current branch against the default branch |
 | `<leader>gh` | History |
 
