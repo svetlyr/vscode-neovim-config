@@ -8,10 +8,6 @@ vim.g.maplocalleader = " "
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 
-vim.g.have_nerd_font = true
-
-vim.g.fast_cursor_move_acceleration = false
-
 o.tabstop = 4
 o.shiftwidth = 0
 
@@ -46,6 +42,7 @@ if vim.g.vscode then
   o.updatetime = 1000
 else
   o.wrap = true
+  o.smoothscroll = true
 
   o.number = true
   o.relativenumber = true

@@ -1,5 +1,3 @@
-local ui_colors = require("horizon.palette-dark").palette.ui
-
 local function disable_scrolloff_in_float()
   local is_floating = vim.api.nvim_win_get_config(0).relative ~= ""
   if is_floating then vim.wo.scrolloff = 0 end
@@ -12,12 +10,6 @@ if vim.g.vscode then
     command = "silent! mode",
   })
 else
-  vim.api.nvim_create_autocmd("ColorScheme", {
-    desc = "Set custom highlights for WinSeparator",
-    group = vim.api.nvim_create_augroup("win-separator-highlight", { clear = true }),
-    callback = function() vim.api.nvim_set_hl(0, "WinSeparator", { fg = ui_colors.accent }) end,
-  })
-
   vim.api.nvim_create_autocmd("TextYankPost", {
     desc = "Highlight when yanking (copying) text",
     group = vim.api.nvim_create_augroup("yank-highlight", { clear = true }),

@@ -42,6 +42,9 @@ else
   keymap("n", "<C-j>", "<C-w>j", { desc = "Move focus to the lower window" })
   keymap("n", "<C-k>", "<C-w>k", { desc = "Move focus to the upper window" })
 
+  keymap({ "n", "x" }, "j", "gj", opts)
+  keymap({ "n", "x" }, "k", "gk", opts)
+
   keymap("n", "<S-l>", ":bnext<CR>", opts)
   keymap("n", "<S-h>", ":bprevious<CR>", opts)
 

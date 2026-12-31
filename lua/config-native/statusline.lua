@@ -3,7 +3,7 @@ return {
   version = "*",
   config = function()
     local statusline = require("mini.statusline")
-    statusline.setup({ use_icons = vim.g.have_nerd_font })
+    statusline.setup()
 
     -- The plugin has no option for the location format, so its section function is replaced.
     ---@diagnostic disable-next-line: duplicate-set-field

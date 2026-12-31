@@ -14,8 +14,6 @@ local EMOJI_ICONS = {
   lazy = "💤 ",
 }
 
-local is_nerd_font_shown = not vim.g.vscode and vim.g.have_nerd_font
-
 require("lazy").setup({
   {
     import = "config-vscode",
@@ -32,6 +30,6 @@ require("lazy").setup({
     rtp = { disabled_plugins = { "gzip", "matchit", "tarPlugin", "tohtml", "tutor", "zipPlugin" } },
   },
   ui = {
-    icons = is_nerd_font_shown and {} or EMOJI_ICONS,
+    icons = vim.g.vscode and EMOJI_ICONS or {},
   },
 })

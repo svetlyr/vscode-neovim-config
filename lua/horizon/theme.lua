@@ -118,6 +118,7 @@ local function get_highlights(data, custom)
     ['FloatBorder'] = { fg = t.float_border, bg = t.float_bg },
     ['Whitespace'] = { fg = p.ui.backgroundAlt },
     ['VertSplit'] = { fg = t.winseparator_fg, bg = t.bg },
+    ['WinSeparator'] = { fg = p.ui.accent },
     ['CursorLine'] = { bg = t.cursorline_bg },
     ['CursorColumn'] = { bg = p.ui.background },
     ['CursorLineNr'] = { fg = t.active_line_number_fg, bg = t.cursorline_bg, bold = true },
@@ -357,10 +358,6 @@ local function get_plugin_highlights(data, custom)
       ['GitSignsChangeInline'] = { link = 'DiffChange' },
       ['GitSignsDeleteInline'] = { link = 'DiffDelete' },
     },
-    quickscope = {
-      ['QuickScopePrimary'] = { fg = '#ff007c', underline = true },
-      ['QuickScopeSecondary'] = { fg = '#00dfff', underline = true },
-    },
     telescope = {
       ['TelescopeSelection'] = { bg = custom.blue },
       ['TelescopeSelectionCaret'] = { fg = p.syntax.cranberry, bg = custom.blue },
@@ -373,29 +370,6 @@ local function get_plugin_highlights(data, custom)
       ['TelescopePreviewTitle'] = { fg = p.syntax.apricot },
       ['TelescopePromptCounter'] = { fg = p.syntax.cranberry },
       ['TelescopePreviewHyphen'] = { fg = p.syntax.cranberry },
-    },
-    nvim_tree = {
-      ['NvimTreeFolderIcon'] = { fg = custom.gold },
-      ['NvimTreeIndentMarker'] = { fg = custom.gray },
-      ['NvimTreeNormal'] = { fg = t.sidebar_fg, bg = t.sidebar_bg },
-      ['NvimTreeVertSplit'] = { fg = t.sidebar_bg, bg = t.sidebar_bg },
-      ['NvimTreeFolderName'] = { fg = t.sidebar_fg },
-      ['NvimTreeOpenedFolderName'] = { fg = t.sidebar_fg, bold = true, italic = true },
-      ['NvimTreeEmptyFolderName'] = t.comment,
-      ['NvimTreeGitIgnored'] = t.comment,
-      ['NvimTreeImageFile'] = { fg = p.ui.lightText },
-      ['NvimTreeSpecialFile'] = { fg = p.syntax.apricot },
-      ['NvimTreeEndOfBuffer'] = { fg = t.comment.fg },
-      ['NvimTreeCursorLine'] = { bg = t.cursorline_bg },
-      ['NvimTreeGitStaged'] = { fg = t.git_added_fg },
-      ['NvimTreeGitNew'] = { fg = t.git_untracked_fg },
-      ['NvimTreeGitRenamed'] = { fg = t.git_modified_fg },
-      ['NvimTreeGitDeleted'] = { fg = t.git_deleted_fg },
-      ['NvimTreeGitMerge'] = { fg = t.git_modified_fg },
-      ['NvimTreeGitDirty'] = { fg = t.git_untracked_fg },
-      ['NvimTreeSymlink'] = { fg = p.syntax.turquoise },
-      ['NvimTreeRootFolder'] = { fg = t.fg, bold = true },
-      ['NvimTreeExecFile'] = { fg = '#9FBA89' },
     },
     neo_tree = {
       ['NeoTreeFolderIcon'] = { fg = custom.gold },
@@ -421,23 +395,6 @@ local function get_plugin_highlights(data, custom)
       ['NeoTreeSymbolicLinkTarget'] = { fg = p.syntax.turquoise },
       ['NeoTreeRootName'] = { fg = t.fg, bold = true },
       ['NeoTreeTitleBar'] = { fg = p.ui.backgroundAlt, bg = t.fg, bold = true },
-    },
-    barbar = {
-      ['BufferCurrent'] = { fg = t.fg, bg = t.bg },
-      ['BufferCurrentIndex'] = { fg = t.fg, bg = t.bg },
-      ['BufferCurrentMod'] = { fg = p.ui.warning, bg = t.bg },
-      ['BufferCurrentSign'] = { fg = p.ui.accentAlt, bg = t.bg },
-      ['BufferCurrentTarget'] = { fg = p.syntax.cranberry, bg = t.bg, bold = true },
-      ['BufferVisible'] = { fg = t.fg, bg = t.bg },
-      ['BufferVisibleIndex'] = { fg = t.fg, bg = t.bg },
-      ['BufferVisibleMod'] = { fg = p.ui.warning, bg = t.bg },
-      ['BufferVisibleSign'] = { fg = custom.gray, bg = t.bg },
-      ['BufferVisibleTarget'] = { fg = p.syntax.cranberry, bg = t.bg, bold = true },
-      ['BufferInactive'] = { fg = custom.gray, bg = p.ui.background },
-      ['BufferInactiveIndex'] = { fg = custom.gray, bg = p.ui.background },
-      ['BufferInactiveMod'] = { fg = p.ui.warning, bg = p.ui.background },
-      ['BufferInactiveSign'] = { fg = custom.gray, bg = p.ui.background },
-      ['BufferInactiveTarget'] = { fg = p.syntax.cranberry, bg = p.ui.background, bold = true },
     },
     indent_blankline = {
       ['IndentBlanklineContextChar'] = { fg = t.indent_guide_active_fg },
@@ -484,66 +441,6 @@ local function get_plugin_highlights(data, custom)
       ['CmpItemKindInterface'] = lsp_kinds['interface'],
       ['CmpItemKindTypeParameter'] = lsp_kinds['typeParameter'],
     },
-    navic = {
-      ['NavicIconsFile'] = lsp_kinds['file'],
-      ['NavicIconsModule'] = lsp_kinds['module'],
-      ['NavicIconsNamespace'] = lsp_kinds['namespace'],
-      ['NavicIconsPackage'] = lsp_kinds['package'],
-      ['NavicIconsClass'] = lsp_kinds['class'],
-      ['NavicIconsMethod'] = lsp_kinds['method'],
-      ['NavicIconsProperty'] = lsp_kinds['property'],
-      ['NavicIconsField'] = lsp_kinds['field'],
-      ['NavicIconsConstructor'] = lsp_kinds['constructor'],
-      ['NavicIconsEnum'] = lsp_kinds['enum'],
-      ['NavicIconsInterface'] = lsp_kinds['interface'],
-      ['NavicIconsFunction'] = lsp_kinds['function'],
-      ['NavicIconsVariable'] = lsp_kinds['variable'],
-      ['NavicIconsConstant'] = lsp_kinds['constant'],
-      ['NavicIconsString'] = lsp_kinds['string'],
-      ['NavicIconsNumber'] = lsp_kinds['number'],
-      ['NavicIconsBoolean'] = lsp_kinds['boolean'],
-      ['NavicIconsArray'] = lsp_kinds['array'],
-      ['NavicIconsObject'] = lsp_kinds['object'],
-      ['NavicIconsKey'] = lsp_kinds['key'],
-      ['NavicIconsKeyword'] = lsp_kinds['keyword'],
-      ['NavicIconsNull'] = lsp_kinds['null'],
-      ['NavicIconsEnumMember'] = lsp_kinds['enumMember'],
-      ['NavicIconsStruct'] = lsp_kinds['struct'],
-      ['NavicIconsEvent'] = lsp_kinds['event'],
-      ['NavicIconsOperator'] = lsp_kinds['operator'],
-      ['NavicIconsTypeParameter'] = lsp_kinds['typeParameter'],
-      ['NavicText'] = { fg = t.fg },
-      ['NavicSeparator'] = { fg = t.fg },
-    },
-    packer = {
-      ['packerString'] = { fg = custom.gold },
-      ['packerHash'] = { fg = p.ansi.normal.blue },
-      ['packerOutput'] = { fg = custom.purple1 },
-      ['packerRelDate'] = { fg = custom.gray },
-      ['packerSuccess'] = { fg = p.ui.positive },
-      ['packerStatusSuccess'] = { fg = p.ansi.normal.blue },
-    },
-    symbols_outline = {
-      ['SymbolsOutlineConnector'] = { fg = custom.gray },
-      ['FocusedSymbol'] = { bg = '#36383F' },
-    },
-    notify = {
-      ['NotifyERRORBorder'] = { fg = tint(custom.error, -0.6) },
-      ['NotifyWARNBorder'] = { fg = tint(custom.warn, -0.4) },
-      ['NotifyINFOBorder'] = { fg = tint(custom.info, -0.4) },
-      ['NotifyDEBUGBorder'] = { fg = tint(custom.hint, -0.4) },
-      ['NotifyTRACEBorder'] = { fg = t.float_border },
-      ['NotifyERRORIcon'] = { fg = custom.error },
-      ['NotifyWARNIcon'] = { fg = custom.warn },
-      ['NotifyINFOIcon'] = { fg = custom.info },
-      ['NotifyDEBUGIcon'] = { fg = custom.hint },
-      ['NotifyTRACEIcon'] = { fg = t.float_border },
-      ['NotifyERRORTitle'] = { fg = custom.error },
-      ['NotifyWARNTitle'] = { fg = custom.warn },
-      ['NotifyINFOTitle'] = { fg = custom.info },
-      ['NotifyDEBUGTitle'] = { fg = custom.hint },
-      ['NotifyTRACETitle'] = { fg = t.float_border },
-    },
     rainbow_delimiter = {
       ['RainbowDelimiterGreen'] = { fg = p.ansi.normal.green },
       ['RainbowDelimiterCyan'] = { fg = p.syntax.turquoise },
@@ -555,55 +452,39 @@ local function get_plugin_highlights(data, custom)
       ['RainbowDelimiterViolet'] = { fg = '#DA70D6', nocombine = true },
       ['RainbowDelimiterBlue'] = { fg = '#179FFF', nocombine = true },
     },
-    ts_rainbow = {
-      ['TSRainbowGreen'] = { fg = p.ansi.normal.green },
-      ['TSRainbowCyan'] = { fg = p.syntax.turquoise },
-      ['TSRainbowOrange'] = { fg = t.constant.fg },
-      ['TSRainbowRed'] = { fg = t.variable.fg },
-      ['TSRainbowYellow'] = { fg = t.type.fg }, --[['#FFD602']]
-      ['TSRainbowViolet'] = { fg = t.keyword.fg }, -- [['#DA70D6']]
-      ['TSRainbowBlue'] = { fg = '#169FFF' },
-    },
-    hop = {
-      ['HopNextKey'] = { fg = '#4ae0ff' },
-      ['HopNextKey1'] = { fg = '#d44eed' },
-      ['HopNextKey2'] = { fg = '#b42ecd' },
-      ['HopPreview'] = { fg = '#c7ba7d' },
-      ['HopUnmatched'] = { fg = custom.gray },
-    },
     flash = {
       ['FlashLabel'] = { fg = '#4ae0ff', bold = true, italic = true },
       ['FlashCurrent'] = { fg = '#d44eed', underline = true },
       ['FlashMatch'] = { fg = '#b42ecd' },
       ['FlashBackdrop'] = { fg = custom.gray },
     },
-    crates = {
-      ['CratesNvimLoading'] = { fg = p.ui.accentAlt },
-      ['CratesNvimVersion'] = { fg = p.ui.accentAlt },
+    -- With the defaults of mini.tabline the current file does not stand out.
+    mini_tabline = {
+      ['MiniTablineCurrent'] = { fg = p.ui.lightText, bg = p.ui.accent, bold = true },
+      ['MiniTablineHidden'] = { fg = t.sidebar_fg },
+      ['MiniTablineModifiedCurrent'] = { fg = p.syntax.rosebud, bg = p.ui.accent, bold = true },
+      ['MiniTablineModifiedVisible'] = { fg = p.syntax.rosebud },
+      ['MiniTablineModifiedHidden'] = { fg = p.syntax.rosebud },
     },
   }
 end
 
----Add in any enabled plugin's custom highlighting
----@param config horizon.Config
----@param plugins {[string]: horizon.Opts}
----@param highlights {[string]: horizon.Opts}
-local function integrate_plugins(config, plugins, highlights)
-  for plugin, enabled in pairs(config.plugins) do
-    if enabled and plugins[plugin] then
-      for key, value in pairs(plugins[plugin]) do
-        highlights[key] = value
-      end
+---Add in every plugin's custom highlighting
+---@param plugins {[string]: horizon.HighlightDef}
+---@param highlights horizon.HighlightDef
+local function integrate_plugins(plugins, highlights)
+  for _, plugin_highlights in pairs(plugins) do
+    for key, value in pairs(plugin_highlights) do
+      highlights[key] = value
     end
   end
   return highlights
 end
 
----@param config horizon.Config
-function M.set_highlights(config)
+function M.set_highlights()
   local data = require('horizon.palette-dark')
   local custom = get_custom_highlights(data)
-  local highlights = integrate_plugins(config, get_plugin_highlights(data, custom), get_highlights(data, custom))
+  local highlights = integrate_plugins(get_plugin_highlights(data, custom), get_highlights(data, custom))
   for name, value in pairs(highlights) do
     vim.api.nvim_set_hl(0, name, value --[[@as vim.api.keyset.highlight]])
   end

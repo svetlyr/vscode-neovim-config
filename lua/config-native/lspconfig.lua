@@ -43,7 +43,8 @@ end
 local function toggle_inlay_hints() vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled()) end
 
 local function map_keys()
-  local function map(lhs, rhs, desc, mode) vim.keymap.set(mode or "n", lhs, rhs, { desc = "LSP: " .. desc }) end
+  -- Neovim has its own longer keys such as `grr`. Without `nowait`, `gr` waits for a third key.
+  local function map(lhs, rhs, desc, mode) vim.keymap.set(mode or "n", lhs, rhs, { desc = "LSP: " .. desc, nowait = true }) end
 
   map("gd", "<cmd>Telescope lsp_definitions<CR>", "[G]oto [D]efinition")
   map("gr", "<cmd>Telescope lsp_references<CR>", "[G]oto [R]eferences")
@@ -63,12 +64,11 @@ return {
     ft = "lua",
     opts = {
       library = {
-        { path = "luvit-meta/library", words = { "vim%.uv" } },
+        { path = "${3rd}/luv/library", words = { "vim%.uv" } },
         { path = "snacks.nvim", words = { "Snacks", "snacks%.Config" } },
       },
     },
   },
-  { "Bilal2453/luvit-meta", lazy = true },
   { "j-hui/fidget.nvim", event = "LspAttach", opts = {} },
   -- Mason loads at startup because it puts its bin folder on PATH, where lua_ls, stylua and markdownlint are installed.
   { "williamboman/mason.nvim", opts = {} },

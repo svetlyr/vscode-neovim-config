@@ -23,8 +23,6 @@ colors/horizon.lua        # Entry for `:colorscheme horizon`
 after/queries/ecma/       # Treesitter highlights for JavaScript and TypeScript, matching VS Code
 ```
 
-`autocmds.lua` loads before the colorscheme because one autocmd reacts to `ColorScheme`.
-
 ## Keyboard layout
 
 The user types on "Better Programmer Dvorak", a macOS layout. Each row below lists the keys from left to right, starting at the key left of `1` on a US keyboard.

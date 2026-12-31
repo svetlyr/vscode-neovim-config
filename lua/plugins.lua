@@ -12,7 +12,6 @@ return {
       },
     },
   },
-  { "xiyaowong/fast-cursor-move.nvim" },
   {
     "chrisgrieser/nvim-spider",
     keys = {

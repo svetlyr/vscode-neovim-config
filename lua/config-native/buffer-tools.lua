@@ -4,7 +4,7 @@ return {
   lazy = false,
 
   ---@type snacks.Config
-  opts = { words = { enabled = true } },
+  opts = { scroll = { enabled = true }, words = { enabled = true } },
   keys = {
     { "<leader>bd", function() Snacks.bufdelete() end, desc = "Delete Buffer" },
   },
